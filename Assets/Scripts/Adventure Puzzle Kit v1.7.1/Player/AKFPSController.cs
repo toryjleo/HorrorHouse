@@ -180,6 +180,17 @@ namespace AdventurePuzzleKit
             mainCamera.transform.localRotation = Quaternion.Euler(verticalRotation, 0, 0);
         }
 
+        // Current up/down camera angle in degrees (positive looks down)
+        public float LookPitch => verticalRotation;
+
+        // Sets yaw and pitch from a script, keeping mouse look in sync so there's no snap afterward
+        public void SetLook(float yaw, float pitch)
+        {
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            verticalRotation = Mathf.Clamp(pitch, -upDownRange, upDownRange);
+            mainCamera.transform.localRotation = Quaternion.Euler(verticalRotation, 0f, 0f);
+        }
+
         // Handles crouch toggle and transition
         void HandleCrouching()
         {

@@ -42,6 +42,13 @@ public class BansheeGrabSequence : MonoBehaviour
     [Tooltip("How long the lerp from the player's position into the hand takes.")]
     [SerializeField] private float snapDuration = 2.0f;
 
+    [Header("Look At Her Head")]
+    [Tooltip("What the camera turns toward once the player is in the hand. Use her head bone or an empty parented to it. Leave empty to skip.")]
+    [SerializeField] private Transform headLookTarget;
+
+    [Tooltip("How long the camera is pushed toward her head, in seconds.")]
+    [SerializeField] private float headLookDuration = 1.0f;
+
     [Header("Drop Into Mouth")]
     [Tooltip("Empty inside her mouth/throat, parented to her head bone so it moves with her. The player drops to this point.")]
     [SerializeField] private Transform mouthTarget;
@@ -140,6 +147,8 @@ public class BansheeGrabSequence : MonoBehaviour
 
         yield return SnapIntoHand();
 
+        yield return LookAtHead();
+
         // Carried by the hand until the animation is far enough along for the drop.
         yield return new WaitUntil(() =>
         {
@@ -150,6 +159,38 @@ public class BansheeGrabSequence : MonoBehaviour
         yield return DropIntoMouth();
 
         onEaten?.Invoke();
+    }
+
+    /// <summary>
+    /// Turns the player's view toward her head, then hands mouse look back.
+    /// </summary>
+    private IEnumerator LookAtHead()
+    {
+        if (headLookTarget == null) yield break;
+
+        player.canRotate = false; // Ignore the mouse while steering
+
+        Transform cam = Camera.main.transform;
+        float startYaw = player.transform.eulerAngles.y;
+        float startPitch = player.LookPitch;
+
+        float t = 0f;
+        while (t < headLookDuration)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / headLookDuration));
+
+            // Recalculated every frame because both her head and the hand are moving.
+            Vector3 dir = headLookTarget.position - cam.position;
+            float yaw = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
+            float pitch = -Mathf.Atan2(dir.y, new Vector2(dir.x, dir.z).magnitude) * Mathf.Rad2Deg;
+
+            player.SetLook(Mathf.LerpAngle(startYaw, yaw, k), Mathf.LerpAngle(startPitch, pitch, k));
+
+            yield return null;
+        }
+
+        player.canRotate = true; // Player can look around again
     }
 
     private IEnumerator DropIntoMouth()
