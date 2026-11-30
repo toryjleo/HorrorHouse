@@ -444,13 +444,27 @@ MonoBehaviour:
   playerLightPrefab: {fileID: 8957823661587501403, guid: 1b55c70a545e0653e8346acdfd9c511c, type: 3}
   playerLightOffset: {x: 0, y: 1.5, z: 0}
   snapDuration: 4
+  headLookTarget: {fileID: 7318099959646243126}
+  headLookDuration: 1
   mouthTarget: {fileID: 4058293544537603470}
   dropStateName: PickUp
   dropAtNormalizedTime: 1
   dropDuration: 1
   onEaten:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: EndGameManager, Assembly-CSharp
+        m_MethodName: InterruptAndSplash
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   testKey: 103
 --- !u!114 &6631572181424862680
 MonoBehaviour:
