@@ -44,6 +44,8 @@ namespace AdventurePuzzleKit
 
         [Header("Control Toggles")]
         [SerializeField] public bool canJump = true; // Toggle for jumping
+        [Tooltip("Hide and lock the cursor when the scene starts. Use in scenes without a pause menu/manager that locks it (e.g. test scenes).")]
+        [SerializeField] private bool lockCursorOnStart = false;
 
         public bool canMove = true;                                   // Toggle for player movement
         public bool canRotate = true;                                 // Toggle for player rotation
@@ -65,6 +67,15 @@ namespace AdventurePuzzleKit
             characterController = GetComponent<CharacterController>();
             mainCamera = Camera.main;
             SetCameraHeight(cameraHeightOffset);
+        }
+
+        private void Start()
+        {
+            if (lockCursorOnStart)
+            {
+                Cursor.visible = false;
+                Cursor.lockState = CursorLockMode.Locked;
+            }
         }
 
         private void Update()
@@ -169,6 +180,22 @@ namespace AdventurePuzzleKit
             mainCamera.transform.localRotation = Quaternion.Euler(verticalRotation, 0, 0);
         }
 
+        // Current up/down camera angle in degrees (positive looks down)
+        public float LookPitch => verticalRotation;
+
+
+        /// <summary>
+        /// Sets yaw and pitch from a script, keeping mouse look in sync so there's no snap afterward
+        /// </summary>
+        /// <param name="yaw"></param>
+        /// <param name="pitch"></param>
+        public void SetLook(float yaw, float pitch)
+        {
+            transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            verticalRotation = Mathf.Clamp(pitch, -upDownRange, upDownRange);
+            mainCamera.transform.localRotation = Quaternion.Euler(verticalRotation, 0f, 0f);
+        }
+
         // Handles crouch toggle and transition
         void HandleCrouching()
         {
@@ -211,11 +238,11 @@ namespace AdventurePuzzleKit
             float targetHeight = isCrouching ? crouchHeight : standHeight;
             float targetScale = isCrouching ? (crouchHeight / standHeight) : 1f;
             float targetCameraHeight = isCrouching ? (cameraHeightOffset * targetScale) : cameraHeightOffset;
-            
+
             characterController.height = Mathf.MoveTowards(characterController.height, targetHeight, Time.deltaTime * crouchTransitionSpeed);
             Vector3 targetScaleVec = new Vector3(1, targetScale, 1);
             transform.localScale = Vector3.Lerp(transform.localScale, targetScaleVec, Time.deltaTime * crouchTransitionSpeed);
-            
+
             // Adjust camera height based on crouch state
             float currentCameraY = mainCamera.transform.localPosition.y;
             float newCameraY = Mathf.Lerp(currentCameraY, targetCameraHeight, Time.deltaTime * crouchTransitionSpeed);
