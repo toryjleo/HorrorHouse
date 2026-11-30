@@ -91,10 +91,10 @@ public class WitchGrabSequence : MonoBehaviour
 
     private void Update()
     {
-        if (testKey != KeyCode.None && Input.GetKeyDown(testKey))
+        /*if (testKey != KeyCode.None && Input.GetKeyDown(testKey))
         {
             StartSequence();
-        }
+        }*/
     }
 
     /// <summary>Starts the ending. Call this from the fall hitbox.</summary>
