@@ -66,6 +66,10 @@ public class WitchGrabSequence : MonoBehaviour
     [Tooltip("Fired right after the player lands in the mouth. Hook up the fade, sound and ending here.")]
     [SerializeField] private UnityEvent onEaten;
 
+    [Header("Testing")]
+    [Tooltip("Press this key in Play mode to start the sequence. Set to None to disable.")]
+    [SerializeField] private KeyCode testKey = KeyCode.G;
+
     // TODO: Delete 'started' var and use a reference to the Coroutine instead.
     private bool started;
     private bool carrying;
@@ -82,6 +86,14 @@ public class WitchGrabSequence : MonoBehaviour
         if (animator == null)
         {
             animator = GetComponentInChildren<Animator>();
+        }
+    }
+
+    private void Update()
+    {
+        if (testKey != KeyCode.None && Input.GetKeyDown(testKey))
+        {
+            StartSequence();
         }
     }
 
@@ -221,9 +233,6 @@ public class WitchGrabSequence : MonoBehaviour
         // No more physics on the player while in the witch's hand.
         var rb = player.GetComponent<Rigidbody>();
         if (rb != null) rb.isKinematic = true;
-
-        /*playerCamera = player.GetComponentInChildren<Camera>();
-        cameraSteering = true;*/
     }
 
     private IEnumerator SnapIntoHand()

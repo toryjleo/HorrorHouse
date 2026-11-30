@@ -444,8 +444,8 @@ MonoBehaviour:
   playerLightPrefab: {fileID: 8957823661587501403, guid: 1b55c70a545e0653e8346acdfd9c511c, type: 3}
   playerLightOffset: {x: 0, y: 1.5, z: 0}
   snapDuration: 4
-  headLookTarget: {fileID: 7318099959646243126}
-  headLookDuration: 1
+  headLookTarget: {fileID: 4058293544537603470}
+  headLookDuration: 2
   mouthTarget: {fileID: 4058293544537603470}
   dropStateName: PickUp
   dropAtNormalizedTime: 1
