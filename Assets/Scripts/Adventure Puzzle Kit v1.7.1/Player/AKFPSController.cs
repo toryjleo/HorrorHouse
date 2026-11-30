@@ -183,7 +183,12 @@ namespace AdventurePuzzleKit
         // Current up/down camera angle in degrees (positive looks down)
         public float LookPitch => verticalRotation;
 
-        // Sets yaw and pitch from a script, keeping mouse look in sync so there's no snap afterward
+
+        /// <summary>
+        /// Sets yaw and pitch from a script, keeping mouse look in sync so there's no snap afterward
+        /// </summary>
+        /// <param name="yaw"></param>
+        /// <param name="pitch"></param>
         public void SetLook(float yaw, float pitch)
         {
             transform.rotation = Quaternion.Euler(0f, yaw, 0f);
@@ -233,11 +238,11 @@ namespace AdventurePuzzleKit
             float targetHeight = isCrouching ? crouchHeight : standHeight;
             float targetScale = isCrouching ? (crouchHeight / standHeight) : 1f;
             float targetCameraHeight = isCrouching ? (cameraHeightOffset * targetScale) : cameraHeightOffset;
-            
+
             characterController.height = Mathf.MoveTowards(characterController.height, targetHeight, Time.deltaTime * crouchTransitionSpeed);
             Vector3 targetScaleVec = new Vector3(1, targetScale, 1);
             transform.localScale = Vector3.Lerp(transform.localScale, targetScaleVec, Time.deltaTime * crouchTransitionSpeed);
-            
+
             // Adjust camera height based on crouch state
             float currentCameraY = mainCamera.transform.localPosition.y;
             float newCameraY = Mathf.Lerp(currentCameraY, targetCameraHeight, Time.deltaTime * crouchTransitionSpeed);

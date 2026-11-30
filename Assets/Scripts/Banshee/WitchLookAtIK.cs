@@ -10,17 +10,17 @@ using UnityEngine;
 ///  - Call StartLooking() when she should begin looking at the target.
 /// </summary>
 [RequireComponent(typeof(Animator))]
-public class BansheeLookAtIK : MonoBehaviour
+public class WitchLookAtIK : MonoBehaviour
 {
     [Tooltip("What she looks at. If empty, the main camera (the player's view) is used.")]
     [SerializeField] private Transform target;
 
     [Header("Weights (0 = ignore the look-at, 1 = full)")]
-    [Range(0f, 1f)] [SerializeField] private float headWeight = 1f;
-    [Range(0f, 1f)] [SerializeField] private float bodyWeight = 0.2f;
-    [Range(0f, 1f)] [SerializeField] private float eyesWeight = 1f;
+    [Range(0f, 1f)][SerializeField] private float headWeight = 1f;
+    [Range(0f, 1f)][SerializeField] private float bodyWeight = 0.2f;
+    [Range(0f, 1f)][SerializeField] private float eyesWeight = 1f;
     [Tooltip("0 = head may turn as far as it can, 1 = head barely turns. Raise this if the neck twists too far.")]
-    [Range(0f, 1f)] [SerializeField] private float clampWeight = 0.5f;
+    [Range(0f, 1f)][SerializeField] private float clampWeight = 0.5f;
 
     [Header("Timing")]
     [Tooltip("Seconds to blend the look-at in (and out).")]

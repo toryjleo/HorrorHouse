@@ -4,17 +4,18 @@ using AdventurePuzzleKit.FlashlightSystem;
 using UnityEngine;
 using UnityEngine.Events;
 
+// TODO: Verify correctness
 /// <summary>
-/// Banshee ending: plays the pick-up animation, lerps the player into the banshee's hand,
+/// Witch ending: plays the pick-up animation, lerps the player into the witch's hand,
 /// then carries the player with the hand (toward the mouth) until the "eaten" event fires.
 ///
 /// The player is parented to an unscaled "carrier" object that copies the hand's pose every frame,
-/// so the player is not scaled up by the giant banshee's hierarchy.
+/// so the player is not scaled up by the giant witch's hierarchy.
 /// </summary>
-public class BansheeGrabSequence : MonoBehaviour
+public class WitchGrabSequence : MonoBehaviour
 {
     [Header("References")]
-    [Tooltip("The banshee's Animator.")]
+    [Tooltip("The witch's Animator.")]
     [SerializeField] private Animator animator;
 
     [Tooltip("Where the player is lerped to (roughly where the hand is at the grab). Its position is where the player's feet go; its forward is where the player faces.")]
@@ -23,8 +24,8 @@ public class BansheeGrabSequence : MonoBehaviour
     [Tooltip("The witch's hand bone. After the lerp, the player follows this (position only).")]
     [SerializeField] private Transform handToFollow;
 
-    [Tooltip("Optional: BansheeLookAtIK on the Animator's GameObject. Makes her look at the player once the sequence starts.")]
-    [SerializeField] private BansheeLookAtIK lookAt;
+    [Tooltip("Optional: WitchLookAtIK on the Animator's GameObject. Makes her look at the player once the sequence starts.")]
+    [SerializeField] private WitchLookAtIK lookAt;
 
 
     [Tooltip("Player's AKFPSController. Found automatically if left empty.")]
@@ -65,27 +66,12 @@ public class BansheeGrabSequence : MonoBehaviour
     [Tooltip("Fired right after the player lands in the mouth. Hook up the fade, sound and ending here.")]
     [SerializeField] private UnityEvent onEaten;
 
-    /*[Tooltip("Seconds after the player is in the hand before On Eaten fires. Ignored if the animation calls the 'Eat' event first.")]
-    [SerializeField] private float eatDelay = 3.0f;
-
-    [Header("Camera")]
-    [Tooltip("How quickly the camera turns toward the look target while carried.")]
-    [SerializeField] private float lookSpeed = 2.0f;
-
-    [Header("Events")]
-    [Tooltip("Fired when the player has been eaten. Hook up the fade / sound / ending here.")]
-    [SerializeField] private UnityEvent onEaten;*/
-
-    [Header("Testing")]
-    [Tooltip("Press this key in Play mode to start the sequence. Set to None to disable.")]
-    [SerializeField] private KeyCode testKey = KeyCode.G;
-
-    //private Camera playerCamera;
+    // TODO: Delete 'started' var and use a reference to the Coroutine instead.
     private bool started;
     private bool carrying;
     private bool inMouth;
     private Vector3 handLocalOffset; // Player position in the hand's local space, captured when the lerp ends
-    //private bool cameraSteering;
+
 
     private void Awake()
     {
@@ -99,32 +85,20 @@ public class BansheeGrabSequence : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (testKey != KeyCode.None && Input.GetKeyDown(testKey))
-        {
-            StartSequence();
-        }
-    }
-
     /// <summary>Starts the ending. Call this from the fall hitbox.</summary>
     public void StartSequence()
     {
-        // TODO: Delete 'started' var and use a reference to the Coroutine instead.
         if (started) return;
 
         if (player == null || pickupLocation == null || handToFollow == null || animator == null)
         {
-            Debug.LogError($"{nameof(BansheeGrabSequence)} on '{name}' is missing a reference (player, pickupLocation, handToFollow or animator).", this);
+            Debug.LogError($"{nameof(WitchGrabSequence)} on '{name}' is missing a reference (player, pickupLocation, handToFollow or animator).", this);
             return;
         }
 
         started = true;
         StartCoroutine(Sequence());
     }
-
-    // Animation event: add an event named "Eat" to the clip at the frame the hand reaches the mouth.
-    //public void Eat() => eatSignalled = true;
 
     private IEnumerator Sequence()
     {
@@ -200,7 +174,7 @@ public class BansheeGrabSequence : MonoBehaviour
 
         if (mouthTarget == null)
         {
-            Debug.LogWarning($"{nameof(BansheeGrabSequence)} on '{name}': Mouth Target is not assigned, skipping the drop.", this);
+            Debug.LogWarning($"{nameof(WitchGrabSequence)} on '{name}': Mouth Target is not assigned, skipping the drop.", this);
             yield break;
         }
 
@@ -244,7 +218,7 @@ public class BansheeGrabSequence : MonoBehaviour
         var cc = player.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
 
-        // No more physics on the player while in the banshee's hand.
+        // No more physics on the player while in the witch's hand.
         var rb = player.GetComponent<Rigidbody>();
         if (rb != null) rb.isKinematic = true;
 
@@ -286,27 +260,10 @@ public class BansheeGrabSequence : MonoBehaviour
             // Position only: rotation stays under the player's mouse look.
             player.transform.position = handToFollow.TransformPoint(handLocalOffset);
         }
-        else if (inMouth)
+        else if (inMouth) // Not really needed. Just looks cleaner in anim
         {
             player.transform.position = mouthTarget.position;
         }
-
-        // Steer the camera for the whole sequence (grab, lerp and carry), not just while carried.
-        /*if (cameraSteering && playerCamera != null)
-        {
-            Quaternion want;
-            if (lookTarget != null)
-            {
-                want = Quaternion.LookRotation(lookTarget.position - playerCamera.transform.position, Vector3.up);
-            }
-            else
-            {
-                // No look target: level the view so the player isn't left staring at the floor.
-                want = Quaternion.LookRotation(Vector3.ProjectOnPlane(player.transform.forward, Vector3.up), Vector3.up);
-            }
-
-            playerCamera.transform.rotation = Quaternion.Slerp(playerCamera.transform.rotation, want, Time.deltaTime * lookSpeed);
-        }*/
     }
 
 }
