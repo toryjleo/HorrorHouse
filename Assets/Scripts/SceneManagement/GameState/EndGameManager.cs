@@ -57,7 +57,7 @@ public sealed class EndGameManager : MonoBehaviour
         }
 #endif
 
-        if (splashPanel && Input.GetKeyDown(KeyCode.Escape))
+        if (splashPanel.gameObject.activeSelf && Input.GetKeyDown(KeyCode.Escape))
         {
             Quit();
         }
