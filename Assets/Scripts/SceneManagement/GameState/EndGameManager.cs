@@ -223,7 +223,7 @@ public sealed class EndGameManager : MonoBehaviour
         }
     }
 
-    private void Quit()
+    public void Quit()
     {
         if (sceneManager != null)
         {
