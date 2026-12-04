@@ -48,6 +48,21 @@ public sealed class EndGameManager : MonoBehaviour
         SetActive(splashPanel, false);
     }
 
+    private void Update()
+    {
+#if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.U))
+        {
+            FinalSplashScreen();
+        }
+#endif
+
+        if (splashPanel && Input.GetKeyDown(KeyCode.Escape))
+        {
+            Quit();
+        }
+    }
+
     private void OnEnable()
     {
         GameStateControllerBehaviour.Instance.EndGameStateEnter.notifyListenersEnter += HandleEndGameStarted;
@@ -88,7 +103,7 @@ public sealed class EndGameManager : MonoBehaviour
             endGameCouroutine = null;
         }
 
-        endGameCouroutine = StartCoroutine(FinalSplashScreen());
+        FinalSplashScreen();
     }
 
     private IEnumerator RandomJumpscare()
@@ -111,7 +126,9 @@ public sealed class EndGameManager : MonoBehaviour
             FreezePlayer(false);
         }
 
-        yield return FinalSplashScreen();
+        FinalSplashScreen();
+
+        yield return null;
     }
 
     private IEnumerator FifthEnding()
@@ -150,25 +167,21 @@ public sealed class EndGameManager : MonoBehaviour
             FreezePlayer(false);
         }
 
-        yield return FinalSplashScreen();
+        FinalSplashScreen();
+
+        yield return null;
     }
 
 
-    private IEnumerator FinalSplashScreen()
+
+    private void FinalSplashScreen()
     {
         // ── SPLASH ───────────────────────────────────────────────────
         FreezePlayer(true);
         SetActive(splashPanel, true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         PlaySound(endStinger);
-
-        if (endStinger != null && endStinger.clip != null)
-        {
-            splashDuration = endStinger.clip.length;
-        }
-        yield return new WaitForSecondsRealtime(splashDuration);
-
-        // ── QUIT ─────────────────────────────────────────────────────
-        Quit();
     }
 
     #region  Helpers
