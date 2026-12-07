@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: da30d5b053a8d3e49bf23d58b7b10a4f, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: a0efaf3a5cde956abaf341e0d4999b3f, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 00baa7061e2c8e225957db6d15556d78, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -4030,11 +4030,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7731584687988359967, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.1239557
+      value: 0.124
       objectReference: {fileID: 0}
     - target: {fileID: 7731584687988359967, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.7000222
+      value: -0.158
       objectReference: {fileID: 0}
     - target: {fileID: 7731584687988359967, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4066,19 +4066,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.w
-      value: 0
+      value: 9.275555e-39
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.x
-      value: 0
+      value: 1.0653056e-38
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.y
-      value: 0
+      value: NaN
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.z
-      value: 0
+      value: 8.908194e-39
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_UseBoundingSphereOverride
@@ -5801,11 +5801,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1677414467778179071, guid: 75d0a822d77130e76bad4ca2696fe523, type: 3}
       propertyPath: m_BoundingSphereOverride.x
-      value: 0
+      value: 3.192e-42
       objectReference: {fileID: 0}
     - target: {fileID: 1677414467778179071, guid: 75d0a822d77130e76bad4ca2696fe523, type: 3}
       propertyPath: m_BoundingSphereOverride.y
-      value: 0
+      value: 2.524355e-29
       objectReference: {fileID: 0}
     - target: {fileID: 1677414467778179071, guid: 75d0a822d77130e76bad4ca2696fe523, type: 3}
       propertyPath: m_BoundingSphereOverride.z
@@ -12245,15 +12245,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.x
-      value: 0.0078125
-      objectReference: {fileID: 0}
-    - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
-      propertyPath: m_BoundingSphereOverride.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 1e-45
+      objectReference: {fileID: 0}
+    - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.z
-      value: 0.0078125
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_UseBoundingSphereOverride
@@ -14437,19 +14437,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1677414467778179071, guid: 75d0a822d77130e76bad4ca2696fe523, type: 3}
       propertyPath: m_BoundingSphereOverride.w
-      value: 0
+      value: 2.3444416e-18
       objectReference: {fileID: 0}
     - target: {fileID: 1677414467778179071, guid: 75d0a822d77130e76bad4ca2696fe523, type: 3}
       propertyPath: m_BoundingSphereOverride.x
-      value: 0
+      value: 1.3555997e-19
       objectReference: {fileID: 0}
     - target: {fileID: 1677414467778179071, guid: 75d0a822d77130e76bad4ca2696fe523, type: 3}
       propertyPath: m_BoundingSphereOverride.y
-      value: 0
+      value: 2.75568e-40
       objectReference: {fileID: 0}
     - target: {fileID: 1677414467778179071, guid: 75d0a822d77130e76bad4ca2696fe523, type: 3}
       propertyPath: m_BoundingSphereOverride.z
-      value: 0
+      value: 4.627e-42
       objectReference: {fileID: 0}
     - target: {fileID: 3798077559410803724, guid: 75d0a822d77130e76bad4ca2696fe523, type: 3}
       propertyPath: m_Name
@@ -17049,19 +17049,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.w
-      value: 0
+      value: 1.8465413e+25
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.x
-      value: 0.0078125
+      value: 2.832e-42
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.y
-      value: 0
+      value: 2.524355e-29
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_BoundingSphereOverride.z
-      value: 0.0078125
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7838130538931201753, guid: 5c461b2ebe068f8488a879a2d8547f50, type: 3}
       propertyPath: m_UseBoundingSphereOverride
@@ -28090,19 +28090,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7171436565399811739, guid: 89925d53b42432741b6c9de75492ab0f, type: 3}
       propertyPath: m_BoundingSphereOverride.w
-      value: 3e-45
+      value: 4.5973183e+24
       objectReference: {fileID: 0}
     - target: {fileID: 7171436565399811739, guid: 89925d53b42432741b6c9de75492ab0f, type: 3}
       propertyPath: m_BoundingSphereOverride.x
-      value: NaN
+      value: 6.8533564e+34
       objectReference: {fileID: 0}
     - target: {fileID: 7171436565399811739, guid: 89925d53b42432741b6c9de75492ab0f, type: 3}
       propertyPath: m_BoundingSphereOverride.y
-      value: 1e-45
+      value: 4.438303e+27
       objectReference: {fileID: 0}
     - target: {fileID: 7171436565399811739, guid: 89925d53b42432741b6c9de75492ab0f, type: 3}
       propertyPath: m_BoundingSphereOverride.z
-      value: 0
+      value: 4.7131347e-11
       objectReference: {fileID: 0}
     - target: {fileID: 7209338254399149262, guid: 89925d53b42432741b6c9de75492ab0f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28588,7 +28588,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5692893616248927388, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -65.3
+      value: 55.1
       objectReference: {fileID: 0}
     - target: {fileID: 5692893616248927388, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: m_LocalPosition.y
@@ -28596,11 +28596,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5692893616248927388, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.1227612
+      value: -107
       objectReference: {fileID: 0}
     - target: {fileID: 5692893616248927388, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5692893616248927388, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: m_LocalRotation.x
@@ -28608,7 +28608,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5692893616248927388, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5692893616248927388, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: m_LocalRotation.z
@@ -28620,7 +28620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5692893616248927388, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5692893616248927388, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -36008,37 +36008,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 7859309241881260272, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
-      propertyPath: onIntroStart.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7859309241881260272, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
-      propertyPath: onIntroStart.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7859309241881260272, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
       propertyPath: onIntroStart.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1817208922}
-    - target: {fileID: 7859309241881260272, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
-      propertyPath: onIntroStart.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7859309241881260272, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
-      propertyPath: onIntroStart.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Play
-      objectReference: {fileID: 0}
-    - target: {fileID: 7859309241881260272, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
-      propertyPath: onIntroStart.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: AdventurePuzzleKit.AKAudioManager, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 7859309241881260272, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
-      propertyPath: onIntroStart.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
-      value: 
-      objectReference: {fileID: 11400000, guid: 81fe1eea4c6f93d96881efd78a540bf5, type: 2}
-    - target: {fileID: 7859309241881260272, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
-      propertyPath: onIntroStart.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: AdventurePuzzleKit.Sound, Assembly-CSharp
-      objectReference: {fileID: 0}
     - target: {fileID: 8536057010942519816, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
       propertyPath: m_Name
       value: APK - FPS Container
@@ -36081,14 +36053,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8536057010942519817, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8536057011091274185, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8961013133621904952, guid: ad6116e572bf0e6308708300c4d049b2, type: 3}
-      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
