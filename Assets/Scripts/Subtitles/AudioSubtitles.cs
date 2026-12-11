@@ -10,7 +10,7 @@ using UnityEngine;
 public struct SubtitleLine
 {
     [Min(0f)] public float startTime;        // seconds from the start of the clip
-    [TextArea(2, 4)] public string text;
+    [TextArea(3, 3)] public string text;
 }
 
 /// <summary>
@@ -19,6 +19,9 @@ public struct SubtitleLine
 [CreateAssetMenu(fileName = "New Audio Subtitles", menuName = "Audio Subtitles")]
 public sealed class AudioSubtitles : ScriptableObject
 {
+    // Roughly two lines of subtitle text. Longer lines still wrap, but are hard to read in time.
+    public const int RecommendedMaxLength = 90;
+
     [SerializeField] private AudioClip clip;
     [SerializeField] private SubtitleLine[] lines;
 
@@ -35,6 +38,12 @@ public sealed class AudioSubtitles : ScriptableObject
             if (i > 0 && startTime < lines[i - 1].startTime)
             {
                 Debug.LogWarning($"{name}: line {i} starts before line {i - 1}.", this);
+            }
+
+            string text = lines[i].text;
+            if (text != null && text.Length > RecommendedMaxLength)
+            {
+                Debug.LogWarning($"{name}: line {i} is {text.Length} characters (recommended max {RecommendedMaxLength}). Consider splitting it.", this);
             }
 
             if (clip != null && startTime > clip.length)

@@ -14,9 +14,76 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioSubtitles
   clip: {fileID: 8300000, guid: 90d010f1de7666f05b1455bef54bb329, type: 3}
   lines:
-  - startTime: 1
-    text: First Test Line
-  - startTime: 5
+  - startTime: 0
+    text: '[Doorknob Turn] Yahp.'
+  - startTime: 3
+    text: Yessah, he is out!
+  - startTime: 7
+    text: "[Footsteps] No, nope, he got it figured on his own. Nobody said nothin\u2019
+      to him. It\u2019s been quiet as a mouse in here\u2026"
+  - startTime: 18
+    text: "Say it\u2019s rather funny but this reminds me of a time in Skowhegan
+      Area Middle Skoo."
+  - startTime: 24
+    text: I was assigned an English project on Edna St. Vincent Millay.
+  - startTime: 29
+    text: 'She was born in Rockland, back in 1892. And as a poet in the 1920s, '
+  - startTime: 34
+    text: she fell out of favor for her anti-fascist propaganda advocating that the
+      US enter WWII, (before The Pearl Harbor strike).
+  - startTime: 45
+    text: "Because of her feminist nature, she was known as \u201CThe Herald of the
+      New Woman\u201D"
+  - startTime: 50
+    text: 'This is her Poem, Sonnet:'
+  - startTime: 55
+    text: I will put Chaos into fourteen lines
+  - startTime: 59
+    text: And keep him there; and let him thence escape
+  - startTime: 62
+    text: If he be lucky; let him twist, and ape
+  - startTime: 66
+    text: Flood, fire, and demon --- his adroit designs
+  - startTime: 70
+    text: Will strain to nothing in the strict confines
+  - startTime: 73
+    text: 'Of this sweet order, where, in pious rape, '
+  - startTime: 78
+    text: 'I hold his essence and amorphous shape, '
+  - startTime: 81
+    text: Till he with Order mingles and combines.
+  - startTime: 85
+    text: Past are the hours, the years of our duress,
+  - startTime: 90
+    text: 'His arrogance, our awful servitude:'
+  - startTime: 95
+    text: I have him. He is nothing more nor less
+  - startTime: 98
+    text: Than something simple not yet understood;
+  - startTime: 103
+    text: I shall not even force him to confess;
+  - startTime: 105
+    text: Or answer. I will only make him good.
+  - startTime: 111
+    text: '[Sigh] I love Millay. But I reckon we did better. '
+  - startTime: 117
+    text: "We kept chaos between 4 lines\u2026until we made him good. There was jist\u2026so
+      much loss\u2026"
+  - startTime: 127
     text: 
-  - startTime: 8
-    text: Second Test Line
+  - startTime: 129
+    text: "Hey wait a second\u2026"
+  - startTime: 131
+    text: 
+  - startTime: 134
+    text: Jesus Christ!
+  - startTime: 136
+    text: "You\u2019ll need to call in the dogs, I got the clown... "
+  - startTime: 140
+    text: "No. No, I was wrong sir. He didn\u2019t make it out on his own\u2026"
+  - startTime: 146
+    text: '[Phone beep] [Flip-phone close]'
+  - startTime: 148
+    text: 
+  - startTime: 151
+    text: Here we go again...
