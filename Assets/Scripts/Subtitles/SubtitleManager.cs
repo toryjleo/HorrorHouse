@@ -9,7 +9,6 @@ using UnityEngine;
 public sealed class SubtitleManager : MonoBehaviour
 {
     [SerializeField] private TMP_Text subtitleText;
-    // TODO: I think we are looking at a circular reference
     [SerializeField] private AudioSource source;
 
     [Tooltip("Where distance is measured from. Leave empty to find the scene's active AudioListener.")]
@@ -30,29 +29,28 @@ public sealed class SubtitleManager : MonoBehaviour
 
     private void Update()
     {
-        if (current == null || subtitleText == null || source == null)
+        if (current != null && subtitleText != null && source != null)
         {
-            return;
+            int line = source.isPlaying ? FindLine(source.time) : -1;
+
+            if (line < 0 || !TryGetDistance(out float distance) || distance > (source.maxDistance * 2 / 3))
+            {
+                SetVisible(false);
+            }
+            else
+            {
+                if (line != shownLine)
+                {
+                    shownLine = line;
+                    subtitleText.text = current.Lines[line].text;
+                }
+
+                ApplyDistanceScale(distance);
+
+                // Hide on empty lines too, so any backing on the text object goes with it.
+                SetVisible(!string.IsNullOrEmpty(current.Lines[line].text));
+            }
         }
-
-        int line = source.isPlaying ? FindLine(source.time) : -1;
-
-        if (line < 0 || !TryGetDistance(out float distance) || distance > (source.maxDistance / 3 * 2))
-        {
-            SetVisible(false);
-            return;
-        }
-
-        if (line != shownLine)
-        {
-            shownLine = line;
-            subtitleText.text = current.Lines[line].text;
-        }
-
-        ApplyDistanceScale(distance);
-
-        // Hide on empty lines too, so any backing on the text object goes with it.
-        SetVisible(!string.IsNullOrEmpty(current.Lines[line].text));
     }
 
     /// <summary>Starts showing the lines in time with the source. Does not play audio.</summary>
