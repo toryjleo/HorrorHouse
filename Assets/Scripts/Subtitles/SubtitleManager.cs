@@ -3,6 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Shows subtitles in time with an AudioSource. It never plays audio: the caller does that.
+/// Subtitles are hidden beyond the source's Max Distance and shrink between its Min and Max Distance.
 /// Keep this component on a GameObject other than the subtitle text, which it turns on and off.
 /// </summary>
 public sealed class SubtitleManager : MonoBehaviour
@@ -10,6 +11,14 @@ public sealed class SubtitleManager : MonoBehaviour
     [SerializeField] private TMP_Text subtitleText;
     // TODO: I think we are looking at a circular reference
     [SerializeField] private AudioSource source;
+
+    [Tooltip("Where distance is measured from. Leave empty to find the scene's active AudioListener.")]
+    [SerializeField] private AudioListener listener;
+
+    /// <summary>
+    ///  The minimum scale of the text at the source's Max Distance. The text is full size at the source's Min Distance.
+    /// </summary>
+    private float scaleAtMaxDistance = 0.1f;
 
     private AudioSubtitles current;
     private int shownLine = -1;
@@ -28,7 +37,7 @@ public sealed class SubtitleManager : MonoBehaviour
 
         int line = source.isPlaying ? FindLine(source.time) : -1;
 
-        if (line < 0)
+        if (line < 0 || !TryGetDistance(out float distance) || distance > (source.maxDistance / 3 * 2))
         {
             SetVisible(false);
             return;
@@ -39,6 +48,8 @@ public sealed class SubtitleManager : MonoBehaviour
             shownLine = line;
             subtitleText.text = current.Lines[line].text;
         }
+
+        ApplyDistanceScale(distance);
 
         // Hide on empty lines too, so any backing on the text object goes with it.
         SetVisible(!string.IsNullOrEmpty(current.Lines[line].text));
@@ -77,6 +88,26 @@ public sealed class SubtitleManager : MonoBehaviour
         }
 
         return found;
+    }
+
+    private bool TryGetDistance(out float distance)
+    {
+        // Search again if the listener has gone, for example after a camera switch.
+        if (listener == null || !listener.isActiveAndEnabled)
+        {
+            listener = FindAnyObjectByType<AudioListener>();
+        }
+
+        distance = listener != null ? Vector3.Distance(listener.transform.position, source.transform.position) : 0f;
+        return listener != null;
+    }
+
+    // Scales the whole text object, so line breaks stay the same at every distance.
+    private void ApplyDistanceScale(float distance)
+    {
+        float farness = Mathf.InverseLerp(source.minDistance, source.maxDistance, distance);
+        float scale = Mathf.Lerp(1f, scaleAtMaxDistance, farness);
+        subtitleText.rectTransform.localScale = new Vector3(scale, scale, 1f);
     }
 
     private void SetVisible(bool visible)
