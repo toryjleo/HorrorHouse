@@ -25452,7 +25452,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5011438939134509700, guid: 6409546c772906746be719df44f0ff85, type: 3}
       propertyPath: sounds.Array.size
-      value: 85
+      value: 86
       objectReference: {fileID: 0}
     - target: {fileID: 5011438939134509700, guid: 6409546c772906746be719df44f0ff85, type: 3}
       propertyPath: 'sounds.Array.data[78]'
@@ -25482,6 +25482,10 @@ PrefabInstance:
       propertyPath: 'sounds.Array.data[84]'
       value: 
       objectReference: {fileID: 11400000, guid: 4331ef160dc406452b80a59c2b39739c, type: 2}
+    - target: {fileID: 5011438939134509700, guid: 6409546c772906746be719df44f0ff85, type: 3}
+      propertyPath: 'sounds.Array.data[85]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0368a048d4fe8f3809c3a6afa6f28b2c, type: 2}
     - target: {fileID: 5011438939134509701, guid: 6409546c772906746be719df44f0ff85, type: 3}
       propertyPath: m_Name
       value: AK - Audio Manager
@@ -28886,9 +28890,41 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
+      propertyPath: onSequenceStarted.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: onEaten.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 386804046}
+    - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
+      propertyPath: onSequenceStarted.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
+      propertyPath: onSequenceStarted.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1817208922}
+    - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
+      propertyPath: onSequenceStarted.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
+      propertyPath: onSequenceStarted.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Play
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
+      propertyPath: onSequenceStarted.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AdventurePuzzleKit.AKAudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
+      propertyPath: onSequenceStarted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: 0368a048d4fe8f3809c3a6afa6f28b2c, type: 2}
+    - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
+      propertyPath: onSequenceStarted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: AdventurePuzzleKit.Sound, Assembly-CSharp
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

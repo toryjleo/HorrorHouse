@@ -181,7 +181,8 @@ public sealed class EndGameManager : MonoBehaviour
         SetActive(splashPanel, true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        PlaySound(endStinger);
+        StopAllGameAudio();
+        PlaySound(endStinger); // Must come after the stop, or the stinger gets cut too
     }
 
     #region  Helpers
@@ -204,6 +205,12 @@ public sealed class EndGameManager : MonoBehaviour
         if (AKAudioManager.instance != null)
         {
             AKAudioManager.instance.StopAll();
+        }
+
+        // The manager only knows its own sounds. Scene AudioSources (witch, ambience, etc.) need stopping directly.
+        foreach (AudioSource source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        {
+            source.Stop();
         }
     }
 

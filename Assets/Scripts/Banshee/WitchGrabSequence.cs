@@ -65,6 +65,7 @@ public class WitchGrabSequence : MonoBehaviour
 
     [Tooltip("Fired right after the player lands in the mouth. Hook up the fade, sound and ending here.")]
     [SerializeField] private UnityEvent onEaten;
+    [SerializeField] private UnityEvent onSequenceStarted;
 
     [Header("Testing")]
     [Tooltip("Press this key in Play mode to start the sequence. Set to None to disable.")]
@@ -91,10 +92,10 @@ public class WitchGrabSequence : MonoBehaviour
 
     private void Update()
     {
-        /*if (testKey != KeyCode.None && Input.GetKeyDown(testKey))
+        if (testKey != KeyCode.None && Input.GetKeyDown(testKey))
         {
             StartSequence();
-        }*/
+        }
     }
 
     /// <summary>Starts the ending. Call this from the fall hitbox.</summary>
@@ -130,7 +131,7 @@ public class WitchGrabSequence : MonoBehaviour
             lookAt.StartLooking();
         }
 
-
+        onSequenceStarted?.Invoke();
         yield return SnapIntoHand();
 
         yield return LookAtHead();
