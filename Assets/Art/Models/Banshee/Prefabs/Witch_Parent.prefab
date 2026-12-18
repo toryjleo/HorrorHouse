@@ -465,6 +465,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onSequenceStarted:
+    m_PersistentCalls:
+      m_Calls: []
   testKey: 103
 --- !u!114 &6631572181424862680
 MonoBehaviour:

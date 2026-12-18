@@ -25,6 +25,9 @@ public sealed class EndGameManager : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private Sound endStinger;
 
+    [Tooltip("Stinger used only for the witch ending. Must also be in the AKAudioManager's Sounds list. Falls back to the normal stinger if empty.")]
+    [SerializeField] private Sound witchEndStinger;
+
     // ── Refs ──────────────────────────────────────────────────────────
     [Header("Refs")]
     [SerializeField] private SceneManager sceneManager;
@@ -106,6 +109,19 @@ public sealed class EndGameManager : MonoBehaviour
         FinalSplashScreen();
     }
 
+    /// <summary>Witch ending: skips straight to the splash with the witch stinger. Hook this to WitchGrabSequence's onEaten.</summary>
+    public void WitchEndingSplash()
+    {
+        if (endGameCouroutine != null)
+        {
+            StopCoroutine(endGameCouroutine);
+            endGameCouroutine = null;
+        }
+
+        hasStarted = true;
+        FinalSplashScreen(witchEndStinger);
+    }
+
     private IEnumerator RandomJumpscare()
     {
         // ── JUMPSCARE ─────────────────────────────────────────────────
@@ -174,14 +190,15 @@ public sealed class EndGameManager : MonoBehaviour
 
 
 
-    private void FinalSplashScreen()
+    private void FinalSplashScreen(Sound stingerOverride = null)
     {
         // ── SPLASH ───────────────────────────────────────────────────
         FreezePlayer(true);
         SetActive(splashPanel, true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        PlaySound(endStinger);
+        StopAllGameAudio();
+        PlaySound(stingerOverride != null ? stingerOverride : endStinger); // Must come after the stop, or the stinger gets cut too
     }
 
     #region  Helpers
@@ -204,6 +221,12 @@ public sealed class EndGameManager : MonoBehaviour
         if (AKAudioManager.instance != null)
         {
             AKAudioManager.instance.StopAll();
+        }
+
+        // The manager only knows its own sounds. Scene AudioSources (witch, ambience, etc.) need stopping directly.
+        foreach (AudioSource source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        {
+            source.Stop();
         }
     }
 
