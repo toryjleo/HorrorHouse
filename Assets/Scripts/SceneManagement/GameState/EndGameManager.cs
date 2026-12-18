@@ -25,6 +25,9 @@ public sealed class EndGameManager : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private Sound endStinger;
 
+    [Tooltip("Stinger used only for the witch ending. Must also be in the AKAudioManager's Sounds list. Falls back to the normal stinger if empty.")]
+    [SerializeField] private Sound witchEndStinger;
+
     // ── Refs ──────────────────────────────────────────────────────────
     [Header("Refs")]
     [SerializeField] private SceneManager sceneManager;
@@ -106,6 +109,19 @@ public sealed class EndGameManager : MonoBehaviour
         FinalSplashScreen();
     }
 
+    /// <summary>Witch ending: skips straight to the splash with the witch stinger. Hook this to WitchGrabSequence's onEaten.</summary>
+    public void WitchEndingSplash()
+    {
+        if (endGameCouroutine != null)
+        {
+            StopCoroutine(endGameCouroutine);
+            endGameCouroutine = null;
+        }
+
+        hasStarted = true;
+        FinalSplashScreen(witchEndStinger);
+    }
+
     private IEnumerator RandomJumpscare()
     {
         // ── JUMPSCARE ─────────────────────────────────────────────────
@@ -174,7 +190,7 @@ public sealed class EndGameManager : MonoBehaviour
 
 
 
-    private void FinalSplashScreen()
+    private void FinalSplashScreen(Sound stingerOverride = null)
     {
         // ── SPLASH ───────────────────────────────────────────────────
         FreezePlayer(true);
@@ -182,7 +198,7 @@ public sealed class EndGameManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         StopAllGameAudio();
-        PlaySound(endStinger); // Must come after the stop, or the stinger gets cut too
+        PlaySound(stingerOverride != null ? stingerOverride : endStinger); // Must come after the stop, or the stinger gets cut too
     }
 
     #region  Helpers

@@ -6235,6 +6235,7 @@ MonoBehaviour:
   splashDuration: 10
   splashPanel: {fileID: 2010866470}
   endStinger: {fileID: 11400000, guid: e37e396afe2f40fca38469eba60ae780, type: 2}
+  witchEndStinger: {fileID: 11400000, guid: 2f8b18c9979d4bf5f878bc11b810d2b1, type: 2}
   sceneManager: {fileID: 0}
   fifthEndingEvent:
     m_PersistentCalls:
@@ -25452,7 +25453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5011438939134509700, guid: 6409546c772906746be719df44f0ff85, type: 3}
       propertyPath: sounds.Array.size
-      value: 86
+      value: 87
       objectReference: {fileID: 0}
     - target: {fileID: 5011438939134509700, guid: 6409546c772906746be719df44f0ff85, type: 3}
       propertyPath: 'sounds.Array.data[78]'
@@ -25486,6 +25487,10 @@ PrefabInstance:
       propertyPath: 'sounds.Array.data[85]'
       value: 
       objectReference: {fileID: 11400000, guid: 0368a048d4fe8f3809c3a6afa6f28b2c, type: 2}
+    - target: {fileID: 5011438939134509700, guid: 6409546c772906746be719df44f0ff85, type: 3}
+      propertyPath: 'sounds.Array.data[86]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 2f8b18c9979d4bf5f878bc11b810d2b1, type: 2}
     - target: {fileID: 5011438939134509701, guid: 6409546c772906746be719df44f0ff85, type: 3}
       propertyPath: m_Name
       value: AK - Audio Manager
@@ -28897,6 +28902,10 @@ PrefabInstance:
       propertyPath: onEaten.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 386804046}
+    - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
+      propertyPath: onEaten.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: WitchEndingSplash
+      objectReference: {fileID: 0}
     - target: {fileID: 6355878898249082693, guid: b68b0593aacd4bf4b80897cd8f98c7a4, type: 3}
       propertyPath: onSequenceStarted.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 2
