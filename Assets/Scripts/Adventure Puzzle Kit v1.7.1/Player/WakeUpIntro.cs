@@ -18,6 +18,8 @@ public sealed class WakeUpIntro : MonoBehaviour
 
     private readonly Dictionary<Behaviour, bool> inputStates = new Dictionary<Behaviour, bool>();
     private bool playing;
+    private bool held;
+    private bool waiting;
     private bool previousBusy;
     private bool previousCameraEnabled;
     private int stateHash;
@@ -28,6 +30,28 @@ public sealed class WakeUpIntro : MonoBehaviour
         playing = true;
         SaveAndLockInput();
         SwapToIntroCamera();
+
+        if (held)
+        {
+            // Frozen on the first frame with input locked until Begin() is called.
+            introAnimator.enabled = false;
+            waiting = true;
+            return;
+        }
+
+        onIntroStart?.Invoke();
+    }
+
+    /// <summary>Call before Start to freeze the intro (input still locks) until Begin() is called.</summary>
+    public void HoldStart() => held = true;
+
+    /// <summary>Starts a held intro: the animation and onIntroStart. Does nothing otherwise.</summary>
+    public void Begin()
+    {
+        if (!waiting) return;
+        waiting = false;
+        introAnimator.enabled = true;
+        introAnimator.Play(stateHash, 0, 0f);
         onIntroStart?.Invoke();
     }
 
@@ -104,7 +128,7 @@ public sealed class WakeUpIntro : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!playing) return;
+        if (!playing || waiting) return;
         if (introAnimator == null || !introAnimator.isActiveAndEnabled)
         {
             RestoreGameplay();
