@@ -50,10 +50,18 @@ public sealed class LoadingScreen : MonoBehaviour
         Light spot = FlashlightController.instance != null ? FlashlightController.instance.Spotlight : null;
         if (spot != null)
         {
+            // The flashlight follows the gameplay camera, so render through it as well. The intro camera
+            // is in the bed and may not see the cone, which would leave the light culled and nothing warmed.
+            Camera view = wakeUp != null ? wakeUp.GameplayCamera : null;
+            bool viewWasOn = view != null && view.enabled;
+            if (view != null) view.enabled = true;
+
             bool wasOn = spot.enabled;
             spot.enabled = true;
             for (int i = 0; i < warmUpFrames; i++) yield return null;
             spot.enabled = wasOn;
+
+            if (view != null) view.enabled = viewWasOn;
         }
 
         if (ambience != null) ambience.Begin();

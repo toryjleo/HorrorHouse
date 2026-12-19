@@ -18,6 +18,9 @@ public sealed class WakeUpIntro : MonoBehaviour
 
     private readonly Dictionary<Behaviour, bool> inputStates = new Dictionary<Behaviour, bool>();
     private bool playing;
+    /// <summary>The player's camera, which the flashlight follows.</summary>
+    public Camera GameplayCamera => gameplayCamera;
+
     private bool held;
     private bool waiting;
     private bool previousBusy;
