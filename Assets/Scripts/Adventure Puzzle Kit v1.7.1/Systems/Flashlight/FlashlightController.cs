@@ -45,6 +45,9 @@ namespace AdventurePuzzleKit.FlashlightSystem
 
         public static FlashlightController instance;
 
+        /// <summary>The flashlight's light, so a loader can switch it on briefly to warm up its shaders.</summary>
+        public Light Spotlight => flashlightSpot;
+
         private void Awake()
         {
             // Singleton setup and persistence
