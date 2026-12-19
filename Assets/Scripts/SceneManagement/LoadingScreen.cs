@@ -87,6 +87,7 @@ public sealed class LoadingScreen : MonoBehaviour
         background.color = Color.black;
         Stretch(background.rectTransform);
 
+        // TODO: Clean up later when you create the a finalized loading screen.
         label = new GameObject("Label", typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
         label.transform.SetParent(canvasObject.transform, false);
         label.text = string.Empty;
