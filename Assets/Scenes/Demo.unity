@@ -1611,7 +1611,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
       propertyPath: pages.Array.data[1].text
-      value: Out of the shadows came John with a mean look in his eye. Motherfucker
+      value: Out of the shadows came John with a mean look in his eye. Wicked prick
         shoved a dirty rag in my face and I woke up in here. Those sons of bitches
         have it coming to them. Weird thing is, there was already the belongings
         in this room when I woke up here.
@@ -14463,18 +14463,235 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: hasMultPages
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
       propertyPath: _isNoteTrigger
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
       propertyPath: pages.Array.size
-      value: 1
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
       propertyPath: pages.Array.data[0].text
-      value: "Wasn\u2019t allowed to live in Barb\u2019s Barn anymore. I swear I
-        will grow up soon!\n\nTory"
+      value: "Congrats for finding my easter egg! This was hid in favorite novel,
+        \u201CMetro 2033\u201D, before leaving. If you are not John Bishop, read
+        no further. \n\nBut for you Dear John, \n\nHear me out one last time.\n"
       objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[1].text
+      value: "I understand you kicked me out of living in your basement but what
+        I don\u2019t understand is why. If it was because you needed the space, I
+        wish you would have simply stated it.\n\tThis past summer: the late-night-talks
+        and smokes, the house parties, staying up listening to audio books\u2026are
+        moments I\u2019ll cherish to the grave. COVID-19 shredded my social ties
+        and re-learning engage with others has been divine. Even the offbeat casual
+        conversation with strangers carries new meaning after we all became wet woodchucks
+        hiding in our holes from the threat of disease. In-spite of technical innovations
+        like smartphones and the internet bringing us all \u201Ctogether\u201D, the
+        world feels further apart than it ever has. As much as these new innovations
+        bind us together, they also incite new social terrors: expectations to prioritize
+        texts, maladaptive reward-response patterns, the mass spreading of mis or
+        otherwise evil information, and the normalization of echo-chambers. \n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[2].text
+      value: Have you thought of the kids? The next generation is growing up at desks
+        surrounded by plastic, expected to stand 6 feet apart in public, and politics
+        regarding hand washing, face masks, and vaccines...they have been taught
+        that the correct way to learn is through reading screens full of text. They
+        will come to know only a kingdom of fear.
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[3].text
+      value: "Getting to my point: I saw a change in you a month ago. As you arrived
+        early one morning to help Dustin with his trash, you waited an additional
+        45 minutes past the meeting time. And decided to ignite his soggy trash!
+        Yes, Dustin. He is lazy. But you don\u2019t owe him to manage his trash and
+        I think arson is a little much. Well, one by one, ties with our friends loosened.
+        Culminating in you going through listing things you don\u2019t appreciate
+        people  doing in your house and when I responded with \u201Cthat\u2019s fine
+        it is your house, you make the rules\u201D you said \u201Cthat\u2019s right,
+        get out\u201D. No second word. \nCut to me in a U-Haul picking the cinders
+        of my belongings off the front-lawn. I, of all people, understand the virtue
+        of treating people close to me like dirt. But I have been given forgiveness
+        every time I dragged my sorry ass to someone\u2019s front door and asked
+        for it. Even those who loathe me and whatever it is I am supposed to stand
+        for gave me forgiveness. Even for actions I find, in my own heart, irredeemable.
+        I get forgiveness! But I am afraid this time, John. For you.\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[4].text
+      value: "You know what forcing me out means\u2026right? For reasons we need
+        not discuss, there is no turning back to my parents. After the last incident,
+        I am not seeing them again. So that means I will be returning to AMD. To
+        Boston. You know my feelings about Boston! It is a city with a Poland Springs
+        bottle of piss at every street corner, and for some reason the man who made
+        that bottle is angry at you. Or maybe himself. It is the land of \u201Chonk
+        honk! Beep beep! I matter more than you!\u201D. Such a place is a whirlpool
+        in a gentle ocean of sanity. By virtue of being near it, you become a part
+        of it and get sucked in. But through manager meetings, and bringups and correcting
+        register offsets, I rarely get a moment to think. Even less as I go down,
+        down to Beantown."
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[5].text
+      value: "Yet I cannot scrape the feeling that in-spite of my life\u2019s work
+        being dictated by executives having \u201Cgood ideas\u201D that take thousands
+        of fingers to bring to fruition and destined to end up in a landfill with
+        all the rest of mankind\u2019s forgotten refuse, every word I write is somehow
+        leading us all to an even greater evil. One more majestic, conceited, full
+        of plunder and poison that can rival my worst nightmares. I feel it coming,
+        lurking just out of perception, ducking under cracks in our logic and drifting
+        above our dreams."
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[6].text
+      value: "Yet I have a feeling\u2026that I may have grasped it once \nin a dream
+        \njust to let it go as a thwarting thought.\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[7].text
+      value: "I used to hallucinate. \nOctober of 2020 I was sitting at my desk.
+        It was a black, plastic table from Walmart with 4 computers and an ultrawide
+        monitor. I was on the bottom floor of a 3 room condo. An open concept livingroom-kitchen,
+        bathroom, bedroom affair. There was only 1 windows and I liked to work in-front
+        of it. I would work, eat, play at the same table every day. Days would go
+        by without other people. The days felt the same. My main contacts was a manager
+        who forgot who I was and a mentor who did my work for me when I asked for
+        help. \nI worked here every day. Since I was finally free of school, I could
+        spend my off-hours doing all the computer projects I dreamed of. I could
+        be an artist! \nReality has other plans for us though. Every day I worried
+        through work, engaged in video-led resistance band workouts, cook, and worried
+        my way through computer tutorials in hopes of becoming something. I would
+        wake, sleep, work. \n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[8].text
+      value: "Sometimes I would wake in the middle of a nice sun-shining day, stroll
+        through a park, admiring rays of sun through a canopy. Seconds later I turn
+        to face a 1997 Chevy Monte Carlo plowing its way through me, skull: shattered
+        into pavement, muscles are streamers wrapping around the tires. In seconds,
+        Tory was a red streak on pavement. Sometimes men in yellow rubber suits scrape
+        me off the road. The one question I always feel: \u201CWhat becomes of Tory?\u201D.
+        Summer passes, fall, winter\u2026 most of the time I get a gravestone. A
+        few friends come by. Most forget. In an instant we are at the black, plastic
+        table with 4 computers on it. Manager asks: \u201CHey, is the CTS test working?
+        Xiangyu wants to know if it\u2019s a firmware issue and if you caused it.\u201D
+        My life\u2019s work."
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[9].text
+      value: "I hope it makes sense now. Why every social interaction was me losing
+        my conversational virginity. \nBut moving in with you marked my return to
+        Maine. Of course everywhere you go is \u201Chome\u201D...but I can\u2019t
+        do it. Not in that small place in the pit of my stomach. Home is Maine. Where
+        people smile just knowing that I am here and I am safe.\nSo I am cast out
+        again\u2026\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[0].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[10].text
+      value: 'But let me leave you with one last thought: you found this note in
+        our favorite novel. Metro 2033. I hope that you find time to chill-out at
+        work again and read this novel. '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[11].text
+      value: "In Metro 2033, the people of Moscow flooded into their Metro system
+        to avoid nuclear fire. They remain down there for 20 years. In 2033 a small
+        village at the end of a Metro-line \u201CVDNKh\u201D faces mutant monsters.
+        They are \u201CThe Dark Ones\u201D. No one sleeps. VDNKh shields the rest
+        of the metro system from this horror. If VDNKh falls, The Dark Ones will
+        flood the rest of an unaware metro, ending humanity one last time. 24 year-old
+        Artyom believes he and a friend left open the door for The Dark Ones to come
+        in. Artyom isn\u2019t particularly brave and has no moral or philosophical
+        leg to stand on except one: get to the centre of the metro: the capital.
+        Leverage Polis to end this threat."
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[12].text
+      value: Metro 2033 is a particularly straight-cut young adult novel. Each train
+        station represents a different ideology or way of life. The old ways are
+        lost to time and there is no way to reconstruct what was. The best of what
+        was is now held in old pictures that fade and as texts and stories. But books
+        can only be read so many times before all they are good for is words and
+        fire-starter and stories get warped through an endless game of telephone.
+        Even in a world we work so hard to preserve, there is only so much that can
+        be experienced if not first-hand. There is only so much to be understood
+        if not seen with your own eyes. Else we may have always lived in these dark
+        tunnels and the world may have just as well been dug by The Great Worm.
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[13].text
+      value: 'I am running out of space on this sticky note and you already heard
+        me out.
+
+
+        God Loves You John,
+
+
+        Tory Leo
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[1].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[2].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[3].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[4].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[5].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[6].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[7].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[8].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[9].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[10].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[11].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[12].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
+    - target: {fileID: 2885259324435236713, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
+      propertyPath: pages.Array.data[13].style
+      value: 
+      objectReference: {fileID: 11400000, guid: 0480dfd94d2be716497b03ba375b9bb7, type: 2}
     - target: {fileID: 2974578514623309467, guid: 68d331ffd9fdeea64b275b4c67e156bd, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -21625,8 +21842,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 81fe1eea4c6f93d96881efd78a540bf5, type: 2}
   - {fileID: 11400000, guid: 0a3bdc66e293f6b718395284b243641d, type: 2}
   warmUpFrames: 3
-  fadeDuration: 1
-  loadingText: Loading
+  readyText: Space - Wake Up
+  wakeKey: 32
 --- !u!4 &1495173381 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3392702248372572944, guid: f263c001cf2d04422a18db22f4fe5ad9, type: 3}
